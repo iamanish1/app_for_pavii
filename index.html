@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little World for You</title>
+  <meta
+    name="description"
+    content="A calm, romantic interactive web experience with gentle scenes and a cozy mini-game."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <div class="background__gradient"></div>
+    <div class="background__vignette"></div>
+    <div class="background__glow background__glow--left"></div>
+    <div class="background__glow background__glow--right"></div>
+    <div class="background__stars" id="stars-layer"></div>
+    <div class="background__particles" id="particles-layer"></div>
+  </div>
+
+  <header class="hud">
+    <div class="progress" id="progress-dots" aria-label="Journey progress"></div>
+    <button
+      class="icon-button"
+      id="audio-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Toggle ambient audio"
+    >
+      Sound Off
+    </button>
+  </header>
+
+  <main class="app-shell" id="app">
+    <section class="scene scene--active" data-scene="0" id="scene-0" aria-labelledby="scene-0-title">
+      <div class="scene__inner">
+        <article class="card card--hero">
+          <p class="eyebrow" id="scene-0-eyebrow"></p>
+          <h1 class="scene__title" id="scene-0-title"></h1>
+          <div class="scene__copy" id="scene-0-copy"></div>
+          <button class="button button--primary" type="button" data-action="next" id="scene-0-button"></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="1" id="scene-1" aria-labelledby="scene-1-title">
+      <div class="scene__inner">
+        <article class="card card--wide">
+          <p class="eyebrow" id="scene-1-eyebrow"></p>
+          <h2 class="scene__title" id="scene-1-title"></h2>
+          <div class="scene__copy" id="scene-1-copy"></div>
+          <button class="button button--primary" type="button" data-action="next" id="scene-1-button"></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="2" id="scene-2" aria-labelledby="scene-2-title">
+      <div class="scene__inner">
+        <div class="scene__decor scene__decor--petals" aria-hidden="true"></div>
+        <article class="card">
+          <p class="eyebrow" id="scene-2-eyebrow"></p>
+          <h2 class="scene__title" id="scene-2-title"></h2>
+          <div class="scene__copy" id="scene-2-copy"></div>
+          <button class="button button--secondary" type="button" data-action="next" id="scene-2-button"></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene scene--reflective" data-scene="3" id="scene-3" aria-labelledby="scene-3-title">
+      <div class="scene__inner">
+        <article class="card card--reflective">
+          <p class="eyebrow" id="scene-3-eyebrow"></p>
+          <h2 class="scene__title" id="scene-3-title"></h2>
+          <div class="scene__copy" id="scene-3-copy"></div>
+          <button class="button button--secondary" type="button" data-action="next" id="scene-3-button"></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene scene--warm" data-scene="4" id="scene-4" aria-labelledby="scene-4-title">
+      <div class="scene__inner">
+        <article class="card">
+          <p class="eyebrow" id="scene-4-eyebrow"></p>
+          <h2 class="scene__title" id="scene-4-title"></h2>
+          <div class="scene__copy" id="scene-4-copy"></div>
+          <button class="button button--primary" type="button" data-action="next" id="scene-4-button"></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene scene--game" data-scene="5" id="scene-5" aria-labelledby="scene-5-title">
+      <div class="scene__inner scene__inner--game">
+        <article class="card card--game">
+          <p class="eyebrow" id="scene-5-eyebrow"></p>
+          <h2 class="scene__title" id="scene-5-title"></h2>
+          <div class="scene__copy scene__copy--compact" id="scene-5-copy"></div>
+
+          <div class="game">
+            <div class="game__intro">
+              <p class="game__hint" id="game-hint">Use your keyboard arrow keys or the touch buttons to move.</p>
+            </div>
+
+            <div class="game__hud">
+              <div class="game__stat">
+                <span class="game__label">Collected</span>
+                <strong id="score-value">0</strong>
+              </div>
+              <div class="game__stat">
+                <span class="game__label">Time</span>
+                <strong id="timer-value">40</strong>
+              </div>
+            </div>
+
+            <div
+              class="game__arena"
+              id="game-arena"
+              aria-label="Little Things I Like About You game area"
+              tabindex="0"
+            >
+              <div class="game__basket" id="basket" aria-hidden="true">
+                <span class="game__basket-heart">♡</span>
+              </div>
+              <div class="game__compliments" id="compliment-layer" aria-live="polite"></div>
+            </div>
+
+            <div class="game__controls" aria-label="Touch controls">
+              <button class="button button--ghost game__control" type="button" data-move="left">Move Left</button>
+              <button class="button button--ghost game__control" type="button" data-move="right">Move Right</button>
+            </div>
+
+            <div class="game__actions" id="game-actions">
+              <button class="button button--primary" type="button" id="game-start-button">Start</button>
+            </div>
+
+            <div class="game__ending is-hidden" id="game-ending">
+              <p id="game-ending-text"></p>
+              <div class="button-row">
+                <button class="button button--secondary" type="button" id="play-again-button">Play Again</button>
+                <button class="button button--primary" type="button" id="game-continue-button">Continue</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene scene--final" data-scene="6" id="scene-6" aria-labelledby="scene-6-title">
+      <div class="scene__inner">
+        <article class="card card--hero">
+          <p class="eyebrow" id="scene-6-eyebrow"></p>
+          <h2 class="scene__title" id="scene-6-title"></h2>
+          <div class="scene__copy" id="scene-6-copy"></div>
+          <div class="button-row">
+            <button class="button button--secondary" type="button" id="restart-story-button">Read Again</button>
+            <button class="button button--primary" type="button" id="replay-game-button">Play Your Game Again</button>
+          </div>
+          <button class="button button--primary button--special-surprise" type="button" id="flower-surprise-button">
+            Click Me For A Special Surprise
+          </button>
+          <button class="button button--ghost button--surprise" type="button" id="surprise-button"></button>
+          <p class="surprise-message is-hidden" id="surprise-message"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <section class="flower-overlay is-hidden" id="flower-overlay" aria-hidden="true">
+    <div class="flower-overlay__backdrop" id="flower-overlay-close-zone"></div>
+    <div class="flower-overlay__content">
+      <button class="icon-button flower-overlay__close" type="button" id="flower-overlay-close" aria-label="Close special surprise">
+        Close
+      </button>
+      <div class="flower-overlay__copy">
+        <p class="eyebrow">A Little Extra Love</p>
+        <h2 class="scene__title flower-overlay__title">A soft garden, just for you</h2>
+        <p class="flower-overlay__text">Little blooms, carried gently by the wind.</p>
+        <p class="flower-overlay__message is-hidden" id="flower-overlay-message">
+          You are my Miss Gupta, my person, and my Pavii.
+          I am truly sorry, and I want to hold this with more care.
+        </p>
+      </div>
+      <div class="flower-overlay__garden" id="flower-surprise" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Place your song at the project root as i-found-a-love.mp3 to use it as the main background track. -->
+  <audio id="ambient-audio" loop preload="auto" playsinline></audio>
+  <audio id="catch-audio" preload="auto" playsinline></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
